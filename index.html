@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Baby</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        /* التنسيق العام */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+            text-align: center;
+        }
+
+        /* حاوية القلوب الطائرة */
+        #hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            color: #ff4b72;
+            font-size: 24px;
+            animation: floatUp linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+        }
+
+        /* الصفحات */
+        .page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 90%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(255, 105, 135, 0.3);
+            z-index: 10;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* الخطوط والنصوص */
+        h1 { font-family: 'Dancing Script', cursive; font-size: 40px; margin-bottom: 10px; color: #ff1c4e; }
+        p { font-size: 16px; margin-bottom: 20px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+        .english-text { font-family: 'Dancing Script', cursive; font-size: 30px; color: #ff1c4e; font-weight: bold; }
+
+        /* المدخلات والأزرار */
+        input {
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 2px solid #ff4b72;
+            outline: none;
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.8);
+            color: #333;
+        }
+
+        button {
+            padding: 12px 40px;
+            background-color: #ff4b72;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(255, 75, 114, 0.4);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ff1c4e;
+            transform: scale(1.05);
+        }
+
+        /* الصور */
+        .main-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 15px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        /* الصورة الثالثة تاخد عرض الشاشة كله بشكل مميز */
+        .gallery img:nth-child(3) {
+            grid-column: span 2;
+            height: 160px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <audio id="bg-audio" src="Perfect.mp3"></audio>
+
+    <div id="page1" class="page active">
+        <h1>Hi Baby ❤️</h1>
+        <p>Masukkan kata sandi (Enter Password)</p>
+        <input type="password" id="password" placeholder="Password...">
+        <button onclick="checkPassword()">Buka (Unlock)</button>
+        <p id="error-msg" style="color: red; font-size: 14px; display: none;">Kata sandi salah! (Wrong password)</p>
+    </div>
+
+    <div id="page2" class="page">
+        <img src="garden.jpg" alt="Baby" class="main-img">
+        <h1>Selamat Ulang Tahun!</h1>
+        <p>Semoga harimu seindah senyummu dan hidupmu selalu dipenuhi kebahagiaan. Aku sangat bersyukur memilikimu. 🎂</p>
+        <div class="english-text">love you so much baby</div>
+        <br>
+        <button onclick="nextPage('page2', 'page3')">Selanjutnya (Next)</button>
+    </div> 
+
+    <div id="page3" class="page">
+        <h1>Kenangan Kita</h1>
+        <div class="gallery">
+            <img src="garden.jpg" alt="Memory 1">
+            <img src="indo1.png" alt="Memory 2">
+            <img src ="garden.jpg" alt="Memory 3">
+            <img src="indo1.png" alt="Memory 4">
+            <img src="indo2.png" alt="Memory 5">
+        </div>
+        <button onclick="nextPage('page3', 'page4')">Selanjutnya (Next)</button>
+    </div>
+
+    <div id="page4" class="page">
+        <div class="english-text" style="font-size: 50px;">love you baby</div>
+        <h1 style="font-size: 45px;">Happy birthday 🎈🎂</h1>
+    </div>
+
+    <script>
+        // دالة إنشاء القلوب الطائرة
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+                container.appendChild(heart);
+                
+                // إزالة القلب بعد انتهاء الحركة عشان ما يستهلكش الرامات
+                setTimeout(() => {
+                    heart.remove();
+                }, 6000);
+            }, 300); // كل 300 جزء من الثانية بيطلع قلب جديد
+        }
+
+        // تشغيل القلوب
+        createHearts();
+
+        // دالة فحص الباسورد
+        function checkPassword() {
+            const pass = document.getElementById('password').value.toLowerCase();
+            const errorMsg = document.getElementById('error-msg');
+            const audio = document.getElementById('bg-audio');
+
+            if (pass === 'baby') {
+                // إخفاء الصفحة الأولى وعرض الثانية
+                document.getElementById('page1').classList.remove('active');
+                document.getElementById('page2').classList.add('active');
+                
+                // تشغيل الصوت (المتصفح هيسمح بيه عشان المستخدم داس على الزرار بنفسه)
+                audio.play();
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // دالة التنقل بين الصفحات
+        function nextPage(currentId, nextId) {
+            document.getElementById(currentId).classList.remove('active');
+            document.getElementById(nextId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
